@@ -1,0 +1,56 @@
+.tariffPlansList {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px;
+  border-radius: 10px;
+  border: 2px solid #e0e0e0;
+  background-color: #fff;
+  margin-top: 20px;
+}
+.title {
+  font-size: 24px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20px;
+}
+.empty {
+  font-size: 16px;
+  color: #666;
+  text-align: center;
+  padding: 40px;
+}
+.tariffPlansGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.tariffPlanCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  border-radius: 10px;
+  border: 2px solid #e0e0e0;
+  background-color: #fff;
+}
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.name {
+  font-size: 20px;
+  font-weight: 600;
+  color: #333;
+}
+.label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #666;
+}
+.value {
+  font-size: 16px;
+  font-weight: 500;
+  color: #333;
+}
