@@ -1,0 +1,28 @@
+.button {
+  padding: 10px 20px;
+  border-radius: 5px;
+  border: 1px solid #e0e0e0;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  &:hover {
+    background-color: rgb(0, 119, 255, 0.8);
+  }
+}
+
+.primary {
+  background-color: rgb(0, 119, 255);
+}
+.danger {
+  background-color: rgb(139, 0, 0);
+  &:hover {
+    background-color: rgb(139, 0, 0, 0.8);
+  }
+}
+
+.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
