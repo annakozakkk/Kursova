@@ -1,0 +1,14 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.formButtons {
+  display: flex;
+  gap: 10px;
+}
+.errorMessage {
+  color: red;
+  font-size: 14px;
+  margin-top: 5px;
+}
