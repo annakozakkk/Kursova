@@ -1,0 +1,105 @@
+.container {
+  background: #fff;
+  border-radius: 10px;
+  padding: 24px;
+  border: 2px solid #e0e0e0;
+  margin-bottom: 24px;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.empty {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+  font-size: 16px;
+}
+
+.tableContainer {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  display: table;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  overflow: hidden;
+
+  th,
+  td {
+    border-bottom: 1px solid #e0e0e0;
+    padding: 12px;
+    text-align: left;
+  }
+
+  thead {
+    th:first-child {
+      border-top-left-radius: 10px;
+    }
+    th:last-child {
+      border-top-right-radius: 10px;
+    }
+    background-color: #f0f0f0;
+
+    th {
+      font-weight: 600;
+      color: #333;
+    }
+  }
+
+  tbody {
+    tr:last-child {
+      td:first-child {
+        border-bottom-left-radius: 10px;
+      }
+      td:last-child {
+        border-bottom-right-radius: 10px;
+      }
+    }
+
+    tr:hover {
+      background-color: #f8f9fa;
+    }
+  }
+}
+
+.clientName {
+  font-weight: 500;
+  color: #333;
+}
+
+.clientPhone {
+  font-size: 14px;
+  color: #666;
+}
+
+.statusBadge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+
+  &.active {
+    background-color: #d4edda;
+    color: #155724;
+  }
+
+  &.expired {
+    background-color: #f8d7da;
+    color: #721c24;
+  }
+
+  &.no_membership {
+    background-color: #fff3cd;
+    color: #856404;
+  }
+}

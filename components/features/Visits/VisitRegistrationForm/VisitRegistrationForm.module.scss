@@ -1,0 +1,191 @@
+.formContainer {
+  background: #fff;
+  border-radius: 10px;
+  padding: 24px;
+  border: 2px solid #e0e0e0;
+  margin-bottom: 24px;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.searchSection {
+  margin-bottom: 20px;
+}
+
+.label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 8px;
+  color: #555;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 0.3s ease;
+
+  &:focus {
+    border-color: rgb(0, 119, 255);
+  }
+
+  &::placeholder {
+    color: #999;
+  }
+}
+
+.loading {
+  margin-top: 8px;
+  color: #666;
+  font-size: 14px;
+}
+
+.searchResults {
+  margin-top: 12px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  max-height: 300px;
+  overflow-y: auto;
+  background: #fff;
+}
+
+.searchResultItem {
+  padding: 12px 16px;
+  border-bottom: 1px solid #e0e0e0;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: #f5f5f5;
+  }
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.clientInfo {
+  flex: 1;
+}
+
+.clientName {
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.clientPhone {
+  font-size: 14px;
+  color: #666;
+}
+
+.membershipBadge {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+
+  &.active {
+    background-color: #d4edda;
+    color: #155724;
+  }
+
+  &.expired {
+    background-color: #f8d7da;
+    color: #721c24;
+  }
+
+  &.no_membership {
+    background-color: #fff3cd;
+    color: #856404;
+  }
+}
+
+.selectedClient {
+  margin: 20px 0;
+  padding: 16px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  border: 2px solid #e0e0e0;
+}
+
+.selectedTitle {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #333;
+}
+
+.selectedInfo {
+  > div {
+    margin-bottom: 8px;
+  }
+}
+
+.membershipInfo {
+  margin-top: 12px;
+  padding: 12px;
+  background-color: #fff;
+  border-radius: 6px;
+  border: 1px solid #e0e0e0;
+
+  > div {
+    margin-bottom: 6px;
+    font-size: 14px;
+  }
+}
+
+.membershipStatus {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  margin-top: 8px;
+
+  &.active {
+    background-color: #d4edda;
+    color: #155724;
+  }
+
+  &.expired {
+    background-color: #f8d7da;
+    color: #721c24;
+  }
+
+  &.no_membership {
+    background-color: #fff3cd;
+    color: #856404;
+  }
+}
+
+.warning {
+  margin-top: 12px;
+  padding: 12px;
+  background-color: #fff3cd;
+  border: 1px solid #ffc107;
+  border-radius: 6px;
+  color: #856404;
+  font-size: 14px;
+}
+
+.error {
+  margin: 16px 0;
+  padding: 12px;
+  background-color: #f8d7da;
+  border: 1px solid #f5c6cb;
+  border-radius: 6px;
+  color: #721c24;
+  font-size: 14px;
+}
