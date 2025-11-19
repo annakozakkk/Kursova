@@ -1,0 +1,22 @@
+.container {
+  padding: 30px;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.formContainer {
+  background-color: #fff;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+.formTitle {
+  font-size: 24px;
+  font-weight: 600;
+  color: #333;
+}
