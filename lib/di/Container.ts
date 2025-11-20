@@ -2,37 +2,33 @@ import { ClientRepository } from "../repositories/ClientRepository";
 import { MembershipRepository } from "../repositories/MembershipRepository";
 import { TariffPlanRepository } from "../repositories/TariffPlanRepository";
 import { VisitRepository } from "../repositories/VisitRepository";
+import { TrainerRepository } from "../repositories/TrainerRepository";
 import { ClientService } from "../services/ClientService";
 import { VisitService } from "../services/VisitService";
 import { TariffPlanService } from "../services/TariffPlanService";
 import { MembershipService } from "../services/MembershipService";
+import { TrainerService } from "../services/TrainerService";
 import { MembershipFactory } from "../factories/MembershipFactory";
 
 export class Container {
   private static instance: Container;
 
-  // Repositories
   private _clientRepository?: ClientRepository;
   private _membershipRepository?: MembershipRepository;
   private _tariffPlanRepository?: TariffPlanRepository;
   private _visitRepository?: VisitRepository;
+  private _trainerRepository?: TrainerRepository;
 
-  // Services
   private _clientService?: ClientService;
   private _visitService?: VisitService;
   private _tariffPlanService?: TariffPlanService;
   private _membershipService?: MembershipService;
+  private _trainerService?: TrainerService;
 
-  // Factories
   private _membershipFactory?: MembershipFactory;
 
-  private constructor() {
-    // Приватний конструктор для Singleton
-  }
+  private constructor() {}
 
-  /**
-   * Отримати єдиний екземпляр контейнера
-   */
   static getInstance(): Container {
     if (!Container.instance) {
       Container.instance = new Container();
@@ -40,7 +36,6 @@ export class Container {
     return Container.instance;
   }
 
-  // Getters для Repositories
   get clientRepository(): ClientRepository {
     if (!this._clientRepository) {
       this._clientRepository = new ClientRepository();
@@ -69,7 +64,13 @@ export class Container {
     return this._visitRepository;
   }
 
-  // Getters для Factories
+  get trainerRepository(): TrainerRepository {
+    if (!this._trainerRepository) {
+      this._trainerRepository = new TrainerRepository();
+    }
+    return this._trainerRepository;
+  }
+
   get membershipFactory(): MembershipFactory {
     if (!this._membershipFactory) {
       this._membershipFactory = new MembershipFactory(
@@ -80,7 +81,6 @@ export class Container {
     return this._membershipFactory;
   }
 
-  // Getters для Services
   get clientService(): ClientService {
     if (!this._clientService) {
       this._clientService = new ClientService(
@@ -121,9 +121,13 @@ export class Container {
     }
     return this._membershipService;
   }
+
+  get trainerService(): TrainerService {
+    if (!this._trainerService) {
+      this._trainerService = new TrainerService(this.trainerRepository);
+    }
+    return this._trainerService;
+  }
 }
 
-/**
- * Глобальний експорт для зручності
- */
 export const container = Container.getInstance();
