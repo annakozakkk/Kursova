@@ -3,11 +3,13 @@ import { MembershipRepository } from "../repositories/MembershipRepository";
 import { TariffPlanRepository } from "../repositories/TariffPlanRepository";
 import { VisitRepository } from "../repositories/VisitRepository";
 import { TrainerRepository } from "../repositories/TrainerRepository";
+import { HallRepository } from "../repositories/HallRepository";
 import { ClientService } from "../services/ClientService";
 import { VisitService } from "../services/VisitService";
 import { TariffPlanService } from "../services/TariffPlanService";
 import { MembershipService } from "../services/MembershipService";
 import { TrainerService } from "../services/TrainerService";
+import { HallService } from "../services/HallService";
 import { MembershipFactory } from "../factories/MembershipFactory";
 
 export class Container {
@@ -18,12 +20,14 @@ export class Container {
   private _tariffPlanRepository?: TariffPlanRepository;
   private _visitRepository?: VisitRepository;
   private _trainerRepository?: TrainerRepository;
+  private _hallRepository?: HallRepository;
 
   private _clientService?: ClientService;
   private _visitService?: VisitService;
   private _tariffPlanService?: TariffPlanService;
   private _membershipService?: MembershipService;
   private _trainerService?: TrainerService;
+  private _hallService?: HallService;
 
   private _membershipFactory?: MembershipFactory;
 
@@ -69,6 +73,13 @@ export class Container {
       this._trainerRepository = new TrainerRepository();
     }
     return this._trainerRepository;
+  }
+
+  get hallRepository(): HallRepository {
+    if (!this._hallRepository) {
+      this._hallRepository = new HallRepository();
+    }
+    return this._hallRepository;
   }
 
   get membershipFactory(): MembershipFactory {
@@ -127,6 +138,13 @@ export class Container {
       this._trainerService = new TrainerService(this.trainerRepository);
     }
     return this._trainerService;
+  }
+
+  get hallService(): HallService {
+    if (!this._hallService) {
+      this._hallService = new HallService(this.hallRepository);
+    }
+    return this._hallService;
   }
 }
 
