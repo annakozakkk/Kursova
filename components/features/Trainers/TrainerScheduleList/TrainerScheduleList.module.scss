@@ -1,0 +1,95 @@
+.section {
+  background-color: #fff;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 25px;
+  margin-bottom: 20px;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.sectionTitle {
+  font-size: 24px;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+}
+
+.formContainer {
+  margin-bottom: 20px;
+  padding: 20px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+}
+
+.scheduleList {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.scheduleItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  background-color: #f9f9f9;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+}
+
+.scheduleInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.scheduleDay {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+}
+
+.scheduleTime {
+  font-size: 16px;
+  color: #666;
+}
+
+.scheduleActions {
+  display: flex;
+  gap: 10px;
+}
+
+.noSchedule {
+  text-align: center;
+  padding: 40px 20px;
+
+  p {
+    font-size: 18px;
+    color: #666;
+    margin-bottom: 20px;
+  }
+}
+
+.loading,
+.error {
+  text-align: center;
+  padding: 20px;
+  font-size: 16px;
+}
+
+.error {
+  color: rgb(139, 0, 0);
+  background-color: #fff3f3;
+  border: 1px solid rgb(139, 0, 0);
+  border-radius: 5px;
+  margin-bottom: 20px;
+}

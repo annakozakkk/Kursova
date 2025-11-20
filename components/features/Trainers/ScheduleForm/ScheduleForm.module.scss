@@ -1,0 +1,21 @@
+.formContent {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.formButtons {
+  display: flex;
+  gap: 10px;
+}
+
+.formItem {
+  display: flex;
+  flex-direction: column;
+}
