@@ -1,3 +1,11 @@
+export interface TrainerSchedule {
+  id: number;
+  trainerId: number;
+  dayOfWeek: number;
+  startTime: string;
+  endTime: string;
+}
+
 export interface TrainerDetailsData {
   trainer: {
     id: number;
@@ -7,6 +15,7 @@ export interface TrainerDetailsData {
     email: string | null;
     createdAt: string;
   };
+  schedules?: TrainerSchedule[];
 }
 
 export interface TrainerListData {
