@@ -1,0 +1,21 @@
+"use client";
+
+import Link from "next/link";
+import TrainerDetails from "@/components/features/Trainers/TrainerDetails/TrainerDetails";
+import styles from "./TrainerDetailsPage.module.scss";
+
+const TrainerDetailsPage = () => {
+  return (
+    <div className={styles.container}>
+      <div className={styles.header}>
+        <Link href="/trainers" className={styles.backLink}>
+          ← Назад до списку тренерів
+        </Link>
+        <h1 className={styles.title}>Профіль тренера</h1>
+      </div>
+      <TrainerDetails />
+    </div>
+  );
+};
+
+export default TrainerDetailsPage;
