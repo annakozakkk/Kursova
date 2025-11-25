@@ -4,9 +4,11 @@ export const createTrainingFormSchema = () => {
   return z.object({
     id: z.number().optional(),
     hallId: z.number().min(1, "Оберіть зал"),
-    type: z.enum(["group", "individual"], {
-      errorMap: () => ({ message: "Оберіть тип тренування" }),
-    }),
+    type: z
+      .enum(["group", "individual"])
+      .refine((val) => ["group", "individual"].includes(val), {
+        message: "Оберіть тип тренування",
+      }),
     trainingDate: z.string().min(1, "Оберіть дату тренування"),
     startTime: z
       .string()
@@ -30,4 +32,3 @@ export const createTrainingFormSchema = () => {
 export type TrainingFormDataType = z.infer<
   ReturnType<typeof createTrainingFormSchema>
 >;
-

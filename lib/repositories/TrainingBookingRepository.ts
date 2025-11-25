@@ -180,4 +180,11 @@ export class TrainingBookingRepository extends BaseRepository<any> {
       status: booking.status,
     }));
   }
+  async update(id: number, data: any): Promise<TrainingBooking | null> {
+    await this.db
+      .update(trainingBookings)
+      .set(data)
+      .where(eq(trainingBookings.id, id));
+    return this.findById(id);
+  }
 }
