@@ -50,4 +50,8 @@ export class TrainingService {
   async deleteTraining(trainingId: number): Promise<boolean> {
     return await this.trainingRepository.delete(trainingId);
   }
+
+  async getAllTrainings(): Promise<TrainingWithDetails[]> {
+    return await this.trainingRepository.findAll();
+  }
 }

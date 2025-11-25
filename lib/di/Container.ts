@@ -5,6 +5,7 @@ import { VisitRepository } from "../repositories/VisitRepository";
 import { TrainerRepository } from "../repositories/TrainerRepository";
 import { HallRepository } from "../repositories/HallRepository";
 import { TrainingRepository } from "../repositories/TrainingRepository";
+import { TrainingBookingRepository } from "../repositories/TrainingBookingRepository";
 import { ClientService } from "../services/ClientService";
 import { VisitService } from "../services/VisitService";
 import { TariffPlanService } from "../services/TariffPlanService";
@@ -12,6 +13,7 @@ import { MembershipService } from "../services/MembershipService";
 import { TrainerService } from "../services/TrainerService";
 import { HallService } from "../services/HallService";
 import { TrainingService } from "../services/TrainingService";
+import { TrainingBookingService } from "../services/TrainingBookingService";
 import { MembershipFactory } from "../factories/MembershipFactory";
 
 export class Container {
@@ -24,6 +26,7 @@ export class Container {
   private _trainerRepository?: TrainerRepository;
   private _hallRepository?: HallRepository;
   private _trainingRepository?: TrainingRepository;
+  private _trainingBookingRepository?: TrainingBookingRepository;
 
   private _clientService?: ClientService;
   private _visitService?: VisitService;
@@ -32,6 +35,7 @@ export class Container {
   private _trainerService?: TrainerService;
   private _hallService?: HallService;
   private _trainingService?: TrainingService;
+  private _trainingBookingService?: TrainingBookingService;
 
   private _membershipFactory?: MembershipFactory;
 
@@ -91,6 +95,13 @@ export class Container {
       this._trainingRepository = new TrainingRepository();
     }
     return this._trainingRepository;
+  }
+
+  get trainingBookingRepository(): TrainingBookingRepository {
+    if (!this._trainingBookingRepository) {
+      this._trainingBookingRepository = new TrainingBookingRepository();
+    }
+    return this._trainingBookingRepository;
   }
 
   get membershipFactory(): MembershipFactory {
@@ -163,6 +174,17 @@ export class Container {
       this._trainingService = new TrainingService(this.trainingRepository);
     }
     return this._trainingService;
+  }
+
+  get trainingBookingService(): TrainingBookingService {
+    if (!this._trainingBookingService) {
+      this._trainingBookingService = new TrainingBookingService(
+        this.trainingBookingRepository,
+        this.trainingRepository,
+        this.membershipRepository
+      );
+    }
+    return this._trainingBookingService;
   }
 }
 
