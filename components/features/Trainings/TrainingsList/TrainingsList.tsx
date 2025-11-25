@@ -139,6 +139,14 @@ const TrainingsList = () => {
                     {training.trainerName || "Невідомо"}
                   </span>
                 </div>
+                {training.trainerSpecialization && (
+                  <div className={styles.detailItem}>
+                    <span className={styles.detailLabel}>Спеціалізація:</span>
+                    <span className={styles.detailValue}>
+                      {training.trainerSpecialization}
+                    </span>
+                  </div>
+                )}
                 <div className={styles.detailItem}>
                   <span className={styles.detailLabel}>Зал:</span>
                   <span className={styles.detailValue}>

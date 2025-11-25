@@ -14,4 +14,5 @@ export interface Training {
 export interface TrainingWithDetails extends Training {
   hallName?: string;
   trainerName?: string;
+  trainerSpecialization?: string;
 }

@@ -54,6 +54,7 @@ export class TrainingRepository extends BaseRepository<any> {
       createdAt: training.training.createdAt.toString(),
       hallName: training.hall?.name,
       trainerName: training.trainer?.fullName,
+      trainerSpecialization: training.trainer?.specialization,
     };
   }
 
@@ -83,6 +84,7 @@ export class TrainingRepository extends BaseRepository<any> {
       createdAt: item.training.createdAt.toString(),
       hallName: item.hall?.name,
       trainerName: item.trainer?.fullName,
+      trainerSpecialization: item.trainer?.specialization,
     }));
   }
 
@@ -172,6 +174,7 @@ export class TrainingRepository extends BaseRepository<any> {
       createdAt: item.training.createdAt.toString(),
       hallName: item.hall?.name,
       trainerName: item.trainer?.fullName,
+      trainerSpecialization: item.trainer?.specialization,
     })) as TrainingWithDetails[];
   }
 }
