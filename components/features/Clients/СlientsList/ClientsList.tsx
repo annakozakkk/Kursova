@@ -48,6 +48,19 @@ const ClientsList = ({ refreshKey }: ClientsListProps) => {
     });
   };
 
+  const isMembershipActive = (
+    membership: ClientListData["membership"]
+  ): boolean => {
+    if (!membership) return false;
+
+    const endDate = new Date(membership.endDate);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    endDate.setHours(0, 0, 0, 0);
+
+    return membership.isActive && endDate >= today;
+  };
+
   return (
     <div className={styles.tableContainer}>
       <div className={styles.searchContainer}>
@@ -85,7 +98,7 @@ const ClientsList = ({ refreshKey }: ClientsListProps) => {
                 <div>{client.phone}</div>
               </td>
               <td>
-                {client.membership ? (
+                {isMembershipActive(client.membership) ? (
                   <span>Активний</span>
                 ) : (
                   <span>Неактивний</span>
