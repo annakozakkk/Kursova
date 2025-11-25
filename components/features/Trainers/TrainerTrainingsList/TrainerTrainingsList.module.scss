@@ -1,0 +1,116 @@
+.section {
+  background-color: #fff;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 25px;
+  margin-bottom: 20px;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.sectionTitle {
+  font-size: 24px;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+}
+
+.formContainer {
+  margin-bottom: 20px;
+  padding: 20px;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+}
+
+.trainingsList {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.trainingItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  background-color: #f9f9f9;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+}
+
+.trainingInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.trainingHeader {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.trainingType {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+}
+
+.trainingDate {
+  font-size: 16px;
+  color: #666;
+}
+
+.trainingDetails {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.trainingTime,
+.trainingHall,
+.trainingParticipants {
+  font-size: 14px;
+  color: #666;
+}
+
+.trainingActions {
+  display: flex;
+  gap: 10px;
+}
+
+.noTrainings {
+  text-align: center;
+  padding: 40px 20px;
+
+  p {
+    font-size: 18px;
+    color: #666;
+    margin-bottom: 20px;
+  }
+}
+
+.loading,
+.error {
+  text-align: center;
+  padding: 20px;
+  font-size: 16px;
+}
+
+.error {
+  color: rgb(139, 0, 0);
+  background-color: #fff3f3;
+  border: 1px solid rgb(139, 0, 0);
+  border-radius: 5px;
+  margin-bottom: 20px;
+}
+
