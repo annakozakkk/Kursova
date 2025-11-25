@@ -7,9 +7,9 @@ import {
   SubmitHandler,
   useForm,
 } from "react-hook-form";
-import InputField from "@/components/ui/InputField/InputField";
 import Button from "@/components/ui/Button/Button";
 import Select from "@/components/ui/Select/Select";
+import TimePicker from "@/components/ui/TimePicker/TimePicker";
 import {
   createScheduleFormSchema,
   ScheduleFormDataType,
@@ -105,22 +105,17 @@ const ScheduleForm = ({
             name="startTime"
             control={control}
             render={({ field }) => (
-              <InputField
+              <TimePicker
                 label="Час початку"
                 placeholder="09:00"
                 value={field.value}
-                onChange={(e) => field.onChange(e.target.value)}
-                onBlur={(_e) => field.onBlur()}
-                type="time"
+                onChange={field.onChange}
+                onBlur={field.onBlur}
                 required
+                error={errors.startTime?.message}
               />
             )}
           />
-          {errors.startTime && (
-            <span className="text-red-500 text-sm mt-1 block">
-              {errors.startTime.message}
-            </span>
-          )}
         </div>
 
         <div>
@@ -128,22 +123,17 @@ const ScheduleForm = ({
             name="endTime"
             control={control}
             render={({ field }) => (
-              <InputField
+              <TimePicker
                 label="Час закінчення"
                 placeholder="18:00"
                 value={field.value}
-                onChange={(e) => field.onChange(e.target.value)}
-                onBlur={(_e) => field.onBlur()}
-                type="time"
+                onChange={field.onChange}
+                onBlur={field.onBlur}
                 required
+                error={errors.endTime?.message}
               />
             )}
           />
-          {errors.endTime && (
-            <span className="text-red-500 text-sm mt-1 block">
-              {errors.endTime.message}
-            </span>
-          )}
         </div>
       </div>
 
