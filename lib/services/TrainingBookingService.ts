@@ -1,6 +1,7 @@
 import {
   TrainingBookingRepository,
   CreateTrainingBookingDto,
+  TrainingBookingWithClient,
 } from "../repositories/TrainingBookingRepository";
 import { TrainingRepository } from "../repositories/TrainingRepository";
 import { MembershipRepository } from "../repositories/MembershipRepository";
@@ -109,7 +110,7 @@ export class TrainingBookingService {
 
   async getBookingsByTrainingId(
     trainingId: number
-  ): Promise<TrainingBooking[]> {
+  ): Promise<TrainingBookingWithClient[]> {
     return await this.bookingRepository.findByTrainingId(trainingId);
   }
 

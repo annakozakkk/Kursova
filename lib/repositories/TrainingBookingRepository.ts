@@ -3,6 +3,11 @@ import { trainingBookings, trainings, clients } from "@/db/schema";
 import { eq, and, sql, count } from "drizzle-orm";
 import { BaseRepository } from "./BaseRepository";
 
+export interface TrainingBookingWithClient extends TrainingBooking {
+  clientName?: string;
+  clientPhone?: string;
+}
+
 export interface CreateTrainingBookingDto {
   trainingId: number;
   clientId: number;
@@ -38,10 +43,16 @@ export class TrainingBookingRepository extends BaseRepository<any> {
     };
   }
 
-  async findByTrainingId(trainingId: number): Promise<TrainingBooking[]> {
+  async findByTrainingId(
+    trainingId: number
+  ): Promise<TrainingBookingWithClient[]> {
     const bookings = await this.db
-      .select()
+      .select({
+        booking: trainingBookings,
+        client: clients,
+      })
       .from(trainingBookings)
+      .leftJoin(clients, eq(clients.id, trainingBookings.clientId))
       .where(
         and(
           eq(trainingBookings.trainingId, trainingId),
@@ -49,12 +60,14 @@ export class TrainingBookingRepository extends BaseRepository<any> {
         )
       );
 
-    return bookings.map((booking) => ({
-      id: booking.id,
-      trainingId: booking.trainingId,
-      clientId: booking.clientId,
-      bookingDate: booking.bookingDate.toString(),
-      status: booking.status,
+    return bookings.map((item: any) => ({
+      id: item.booking.id,
+      trainingId: item.booking.trainingId,
+      clientId: item.booking.clientId,
+      bookingDate: item.booking.bookingDate.toString(),
+      status: item.booking.status,
+      clientName: item.client?.fullName,
+      clientPhone: item.client?.phone,
     }));
   }
 

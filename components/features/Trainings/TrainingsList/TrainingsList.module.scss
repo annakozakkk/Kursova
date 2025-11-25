@@ -104,9 +104,16 @@
   font-weight: 600;
 }
 
-.bookButton {
-  width: 100%;
+.cardActions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
   margin-top: auto;
+}
+
+.bookButton,
+.viewBookingsButton {
+  width: 100%;
 }
 
 .noTrainings {
@@ -118,4 +125,3 @@
     color: #666;
   }
 }
-

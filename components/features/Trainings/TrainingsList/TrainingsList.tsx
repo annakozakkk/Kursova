@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { TrainingWithDetails } from "@/types/Training/Training";
 import TrainingBookingModal from "../TrainingBookingModal/TrainingBookingModal";
+import TrainingBookingsModal from "../TrainingBookingsModal/TrainingBookingsModal";
 import Button from "@/components/ui/Button/Button";
 import styles from "./TrainingsList.module.scss";
 
@@ -13,6 +14,9 @@ const TrainingsList = () => {
   const [selectedTraining, setSelectedTraining] =
     useState<TrainingWithDetails | null>(null);
   const [showBookingModal, setShowBookingModal] = useState(false);
+  const [showBookingsModal, setShowBookingsModal] = useState(false);
+  const [selectedTrainingForBookings, setSelectedTrainingForBookings] =
+    useState<TrainingWithDetails | null>(null);
 
   const fetchTrainings = async () => {
     try {
@@ -76,6 +80,20 @@ const TrainingsList = () => {
     setSelectedTraining(null);
   };
 
+  const handleViewBookings = (training: TrainingWithDetails) => {
+    setSelectedTrainingForBookings(training);
+    setShowBookingsModal(true);
+  };
+
+  const handleCloseBookingsModal = () => {
+    setShowBookingsModal(false);
+    setSelectedTrainingForBookings(null);
+  };
+
+  const handleBookingCancelled = () => {
+    fetchTrainings();
+  };
+
   if (loading) {
     return <div className={styles.loading}>Завантаження...</div>;
   }
@@ -135,14 +153,23 @@ const TrainingsList = () => {
                 </div>
               </div>
 
-              <Button
-                variant="primary"
-                onClick={() => handleBookTraining(training)}
-                disabled={!isAvailable(training)}
-                className={styles.bookButton}
-              >
-                {isAvailable(training) ? "Записатися" : "Немає місць"}
-              </Button>
+              <div className={styles.cardActions}>
+                <Button
+                  variant="primary"
+                  onClick={() => handleBookTraining(training)}
+                  disabled={!isAvailable(training)}
+                  className={styles.bookButton}
+                >
+                  {isAvailable(training) ? "Записатися" : "Немає місць"}
+                </Button>
+                <Button
+                  variant="primary"
+                  onClick={() => handleViewBookings(training)}
+                  className={styles.viewBookingsButton}
+                >
+                  Переглянути записи
+                </Button>
+              </div>
             </div>
           ))}
         </div>
@@ -157,6 +184,14 @@ const TrainingsList = () => {
           training={selectedTraining}
           onClose={handleCloseModal}
           onSuccess={handleBookingSuccess}
+        />
+      )}
+
+      {showBookingsModal && selectedTrainingForBookings && (
+        <TrainingBookingsModal
+          training={selectedTrainingForBookings}
+          onClose={handleCloseBookingsModal}
+          onBookingCancelled={handleBookingCancelled}
         />
       )}
     </div>
