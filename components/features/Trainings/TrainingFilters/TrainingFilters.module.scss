@@ -1,0 +1,25 @@
+.filtersContainer {
+  margin-bottom: 30px;
+  padding: 20px;
+  background-color: #f9f9f9;
+  border-radius: 10px;
+  border: 1px solid #e0e0e0;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.clearFiltersButton {
+  align-self: end;
+}
+
+.resultsCount {
+  font-size: 14px;
+  color: #666;
+  font-weight: 500;
+  text-align: right;
+}

@@ -1,0 +1,92 @@
+.trainingCard {
+  background-color: #fff;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  transition: box-shadow 0.3s ease;
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.trainingHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.trainingType {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+}
+
+.availability {
+  font-size: 14px;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-weight: 500;
+
+  &.available {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+  }
+
+  &.full {
+    background-color: #ffebee;
+    color: #c62828;
+  }
+}
+
+.trainingDate {
+  font-size: 20px;
+  font-weight: 600;
+  color: #333;
+  text-transform: capitalize;
+}
+
+.trainingTime {
+  font-size: 16px;
+  color: #666;
+  font-weight: 500;
+}
+
+.trainingDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.detailItem {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.detailLabel {
+  color: #666;
+  font-weight: 500;
+}
+
+.detailValue {
+  color: #333;
+  font-weight: 600;
+}
+
+.cardActions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.bookButton,
+.viewBookingsButton {
+  width: 100%;
+}

@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { TrainingWithDetails } from "@/types/Training/Training";
 import TrainingBookingModal from "../TrainingBookingModal/TrainingBookingModal";
 import TrainingBookingsModal from "../TrainingBookingsModal/TrainingBookingsModal";
-import Button from "@/components/ui/Button/Button";
+import TrainingCard from "../TrainingCard/TrainingCard";
+import TrainingFilters from "../TrainingFilters/TrainingFilters";
 import styles from "./TrainingsList.module.scss";
 
 const TrainingsList = () => {
@@ -17,6 +18,11 @@ const TrainingsList = () => {
   const [showBookingsModal, setShowBookingsModal] = useState(false);
   const [selectedTrainingForBookings, setSelectedTrainingForBookings] =
     useState<TrainingWithDetails | null>(null);
+
+  // Filter states
+  const [filterType, setFilterType] = useState<string>("");
+  const [filterSpecialization, setFilterSpecialization] = useState<string>("");
+  const [filterTrainer, setFilterTrainer] = useState<string>("");
 
   const fetchTrainings = async () => {
     try {
@@ -38,31 +44,6 @@ const TrainingsList = () => {
   useEffect(() => {
     fetchTrainings();
   }, []);
-
-  const formatDate = (dateString: string) => {
-    const date = new Date(dateString);
-    return date.toLocaleDateString("uk-UA", {
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-      weekday: "long",
-    });
-  };
-
-  const formatTime = (time: string): string => {
-    if (!time) return "";
-    if (time.length === 5) return time;
-    if (time.length >= 5) return time.substring(0, 5);
-    return time;
-  };
-
-  const getTypeLabel = (type: string): string => {
-    return type === "group" ? "Групове" : "Індивідуальне";
-  };
-
-  const isAvailable = (training: TrainingWithDetails): boolean => {
-    return training.currentParticipants < training.maxParticipants;
-  };
 
   const handleBookTraining = (training: TrainingWithDetails) => {
     setSelectedTraining(training);
@@ -94,6 +75,31 @@ const TrainingsList = () => {
     fetchTrainings();
   };
 
+  // Filter trainings
+  const filteredTrainings = useMemo(() => {
+    return trainings.filter((training) => {
+      if (filterType && training.type !== filterType) {
+        return false;
+      }
+      if (
+        filterSpecialization &&
+        training.trainerSpecialization !== filterSpecialization
+      ) {
+        return false;
+      }
+      if (filterTrainer && training.trainerName !== filterTrainer) {
+        return false;
+      }
+      return true;
+    });
+  }, [trainings, filterType, filterSpecialization, filterTrainer]);
+
+  const handleClearFilters = () => {
+    setFilterType("");
+    setFilterSpecialization("");
+    setFilterTrainer("");
+  };
+
   if (loading) {
     return <div className={styles.loading}>Завантаження...</div>;
   }
@@ -102,84 +108,34 @@ const TrainingsList = () => {
     <div className={styles.container}>
       {error && <div className={styles.error}>{error}</div>}
 
-      {trainings.length > 0 ? (
+      {trainings.length > 0 && (
+        <TrainingFilters
+          trainings={trainings}
+          filterType={filterType}
+          filterSpecialization={filterSpecialization}
+          filterTrainer={filterTrainer}
+          filteredCount={filteredTrainings.length}
+          onFilterTypeChange={setFilterType}
+          onFilterSpecializationChange={setFilterSpecialization}
+          onFilterTrainerChange={setFilterTrainer}
+          onClearFilters={handleClearFilters}
+        />
+      )}
+
+      {filteredTrainings.length > 0 ? (
         <div className={styles.trainingsGrid}>
-          {trainings.map((training) => (
-            <div key={training.id} className={styles.trainingCard}>
-              <div className={styles.trainingHeader}>
-                <span className={styles.trainingType}>
-                  {getTypeLabel(training.type)}
-                </span>
-                <span
-                  className={`${styles.availability} ${
-                    isAvailable(training) ? styles.available : styles.full
-                  }`}
-                >
-                  {isAvailable(training)
-                    ? `Вільних місць: ${
-                        training.maxParticipants - training.currentParticipants
-                      }`
-                    : "Немає місць"}
-                </span>
-              </div>
-
-              <div className={styles.trainingDate}>
-                {formatDate(training.trainingDate)}
-              </div>
-
-              <div className={styles.trainingTime}>
-                {formatTime(training.startTime)} -{" "}
-                {formatTime(training.endTime)}
-              </div>
-
-              <div className={styles.trainingDetails}>
-                <div className={styles.detailItem}>
-                  <span className={styles.detailLabel}>Тренер:</span>
-                  <span className={styles.detailValue}>
-                    {training.trainerName || "Невідомо"}
-                  </span>
-                </div>
-                {training.trainerSpecialization && (
-                  <div className={styles.detailItem}>
-                    <span className={styles.detailLabel}>Спеціалізація:</span>
-                    <span className={styles.detailValue}>
-                      {training.trainerSpecialization}
-                    </span>
-                  </div>
-                )}
-                <div className={styles.detailItem}>
-                  <span className={styles.detailLabel}>Зал:</span>
-                  <span className={styles.detailValue}>
-                    {training.hallName || "Невідомо"}
-                  </span>
-                </div>
-                <div className={styles.detailItem}>
-                  <span className={styles.detailLabel}>Учасники:</span>
-                  <span className={styles.detailValue}>
-                    {training.currentParticipants}/{training.maxParticipants}
-                  </span>
-                </div>
-              </div>
-
-              <div className={styles.cardActions}>
-                <Button
-                  variant="primary"
-                  onClick={() => handleBookTraining(training)}
-                  disabled={!isAvailable(training)}
-                  className={styles.bookButton}
-                >
-                  {isAvailable(training) ? "Записатися" : "Немає місць"}
-                </Button>
-                <Button
-                  variant="primary"
-                  onClick={() => handleViewBookings(training)}
-                  className={styles.viewBookingsButton}
-                >
-                  Переглянути записи
-                </Button>
-              </div>
-            </div>
+          {filteredTrainings.map((training) => (
+            <TrainingCard
+              key={training.id}
+              training={training}
+              onBook={handleBookTraining}
+              onViewBookings={handleViewBookings}
+            />
           ))}
+        </div>
+      ) : trainings.length > 0 ? (
+        <div className={styles.noTrainings}>
+          <p>Тренування не знайдено за обраними фільтрами</p>
         </div>
       ) : (
         <div className={styles.noTrainings}>
