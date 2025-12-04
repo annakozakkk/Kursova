@@ -15,6 +15,7 @@ export const clients = mysqlTable("clients", {
   fullName: varchar("full_name", { length: 255 }).notNull(),
   age: int("age").notNull(),
   phone: varchar("phone", { length: 20 }).notNull().unique(),
+  email: varchar("email", { length: 255 }),
   createdAt: datetime("created_at")
     .default(sql`CURRENT_TIMESTAMP`)
     .notNull(),

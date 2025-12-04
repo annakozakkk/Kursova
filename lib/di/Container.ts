@@ -14,6 +14,10 @@ import { TrainerService } from "../services/TrainerService";
 import { HallService } from "../services/HallService";
 import { TrainingService } from "../services/TrainingService";
 import { TrainingBookingService } from "../services/TrainingBookingService";
+import { NotificationService } from "../services/NotificationService";
+import { NotificationRepository } from "../repositories/NotificationRepository";
+import { ReportService } from "../services/ReportService";
+import { ReportRepository } from "../repositories/ReportRepository";
 import { MembershipFactory } from "../factories/MembershipFactory";
 
 export class Container {
@@ -27,6 +31,8 @@ export class Container {
   private _hallRepository?: HallRepository;
   private _trainingRepository?: TrainingRepository;
   private _trainingBookingRepository?: TrainingBookingRepository;
+  private _notificationRepository?: NotificationRepository;
+  private _reportRepository?: ReportRepository;
 
   private _clientService?: ClientService;
   private _visitService?: VisitService;
@@ -36,6 +42,8 @@ export class Container {
   private _hallService?: HallService;
   private _trainingService?: TrainingService;
   private _trainingBookingService?: TrainingBookingService;
+  private _notificationService?: NotificationService;
+  private _reportService?: ReportService;
 
   private _membershipFactory?: MembershipFactory;
 
@@ -102,6 +110,20 @@ export class Container {
       this._trainingBookingRepository = new TrainingBookingRepository();
     }
     return this._trainingBookingRepository;
+  }
+
+  get notificationRepository(): NotificationRepository {
+    if (!this._notificationRepository) {
+      this._notificationRepository = new NotificationRepository();
+    }
+    return this._notificationRepository;
+  }
+
+  get reportRepository(): ReportRepository {
+    if (!this._reportRepository) {
+      this._reportRepository = new ReportRepository();
+    }
+    return this._reportRepository;
   }
 
   get membershipFactory(): MembershipFactory {
@@ -185,6 +207,22 @@ export class Container {
       );
     }
     return this._trainingBookingService;
+  }
+
+  get notificationService(): NotificationService {
+    if (!this._notificationService) {
+      this._notificationService = new NotificationService(
+        this.notificationRepository
+      );
+    }
+    return this._notificationService;
+  }
+
+  get reportService(): ReportService {
+    if (!this._reportService) {
+      this._reportService = new ReportService(this.reportRepository);
+    }
+    return this._reportService;
   }
 }
 
