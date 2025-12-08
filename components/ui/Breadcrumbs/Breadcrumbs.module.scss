@@ -1,0 +1,48 @@
+.breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  padding: 12px 0;
+  font-size: 14px;
+}
+
+.homeLink {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #6366f1;
+  text-decoration: none;
+  transition: color 0.2s;
+  
+  &:hover {
+    color: #4f46e5;
+  }
+}
+
+.breadcrumbItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.separator {
+  color: #9ca3af;
+  transform: rotate(180deg);
+}
+
+.link {
+  color: #6366f1;
+  text-decoration: none;
+  transition: color 0.2s;
+  
+  &:hover {
+    color: #4f46e5;
+    text-decoration: underline;
+  }
+}
+
+.current {
+  color: #6b7280;
+  font-weight: 500;
+}

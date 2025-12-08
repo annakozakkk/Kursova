@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import TariffPlanForm from "@/components/features/TariffPlans/TariffPlanForm/TariffPlanForm";
 import { TariffPlanFormDataType } from "@/components/features/TariffPlans/TariffPlanForm/TariffPlanFormSchema";
 import Button from "@/components/ui/Button/Button";
+import Breadcrumbs from "@/components/ui/Breadcrumbs/Breadcrumbs";
 import styles from "./TariffPlanPage.module.scss";
 import TariffPlanList from "@/components/features/TariffPlans/TariffPlanList/TariffPlanList";
 interface TariffPlan {
@@ -82,6 +83,7 @@ const TariffPlansPage = () => {
 
   return (
     <div className={styles.container}>
+      <Breadcrumbs items={[{ label: "Тарифні плани" }]} />
       <div className={styles.header}>
         <h1 className={styles.title}>Тарифні плани</h1>
         <Button onClick={() => setShowForm(!showForm)} variant="primary">

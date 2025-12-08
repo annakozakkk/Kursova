@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import Breadcrumbs from "@/components/ui/Breadcrumbs/Breadcrumbs";
 import styles from "./Reports.module.scss"
 
 const ReportsPage = () => {
   return (
     <div className={styles.container}>
+      <Breadcrumbs items={[{ label: "Звіти" }]} />
       <h1 className={styles.title}>Звіти</h1>
       
       <div className={styles.reportGrid}>

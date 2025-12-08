@@ -5,6 +5,7 @@ import Link from "next/link";
 import ClientForm from "@/components/features/Clients/ClientForm/ClientForm";
 import { ClientFormDataType } from "@/components/features/Clients/ClientForm/ClientFormSchema";
 import ClientsList from "@/components/features/Clients/СlientsList/ClientsList";
+import Breadcrumbs from "@/components/ui/Breadcrumbs/Breadcrumbs";
 
 import styles from "./Clients.module.scss";
 import Button from "@/components/ui/Button/Button";
@@ -55,6 +56,7 @@ const ClientsPage = () => {
 
   return (
     <div className={styles.container}>
+      <Breadcrumbs items={[{ label: "Клієнти" }]} />
       <div className={styles.header}>
         <h1 className={styles.title}>Облік клієнтів</h1>
         <Button variant="primary" onClick={() => setShowForm(!showForm)}>

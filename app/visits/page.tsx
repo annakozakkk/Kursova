@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import VisitRegistrationForm from "@/components/features/Visits/VisitRegistrationForm/VisitRegistrationForm";
 import TodayVisitsList from "@/components/features/Visits/TodayVisitsList/TodayVisitsList";
 import VisitStats from "@/components/features/Visits/VisitStats/VisitStats";
+import Breadcrumbs from "@/components/ui/Breadcrumbs/Breadcrumbs";
 import styles from "./VisitsPage.module.scss";
 import { VisitsData } from "@/types/Visits/Visits";
 
@@ -56,6 +57,7 @@ const VisitsPage = () => {
 
   return (
     <div className={styles.container}>
+      <Breadcrumbs items={[{ label: "Відвідування" }]} />
       <h1 className={styles.pageTitle}>Реєстрація відвідувань</h1>
 
       <VisitRegistrationForm onVisitRegistered={handleVisitRegistered} />

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Breadcrumbs from "@/components/ui/Breadcrumbs/Breadcrumbs";
 import styles from "@/app/reports/Reports.module.scss";
 
 interface ClientActivity {
@@ -37,6 +38,12 @@ const ClientsReportPage = () => {
 
   return (
     <div className={styles.container}>
+      <Breadcrumbs 
+        items={[
+          { label: "Звіти", href: "/reports" },
+          { label: "Активність клієнтів" }
+        ]} 
+      />
       <h1 className={styles.title}>Звіт: Активність клієнтів</h1>
       
       <div className={styles.tableContainer}>

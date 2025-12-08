@@ -4,6 +4,7 @@ import { useEffect, useState, useRef } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import Button from "@/components/ui/Button/Button";
+import Breadcrumbs from "@/components/ui/Breadcrumbs/Breadcrumbs";
 import styles from "./ClientDetailsPage.module.scss";
 import ClientDetails, {
   ClientDetailsRef,
@@ -74,10 +75,13 @@ const ClientDetailsPage = () => {
   };
   return (
     <div className={styles.container}>
+      <Breadcrumbs 
+        items={[
+          { label: "Клієнти", href: "/clients" },
+          { label: "Деталі клієнта" }
+        ]} 
+      />
       <div className={styles.header}>
-        <Link href="/clients" className={styles.backLink}>
-          ← Назад до списку
-        </Link>
         <h1 className={styles.title}>Деталі клієнта</h1>
       </div>
       <Button variant="primary" onClick={() => setShowEditForm(true)}>

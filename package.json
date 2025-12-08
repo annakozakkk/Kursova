@@ -8,6 +8,7 @@
     "date-fns": "^4.1.0",
     "dotenv": "^17.2.3",
     "drizzle-orm": "^0.30.0",
+    "lucide-react": "^0.556.0",
     "mysql2": "^3.6.5",
     "next": "^16",
     "nodemailer": "^7.0.11",

@@ -5,6 +5,7 @@ import Link from "next/link";
 import TrainerForm from "@/components/features/Trainers/TrainerForm/TrainerForm";
 import { TrainerFormDataType } from "@/components/features/Trainers/TrainerForm/TrainerFormSchema";
 import TrainerList from "@/components/features/Trainers/TrainerList/TrainerList";
+import Breadcrumbs from "@/components/ui/Breadcrumbs/Breadcrumbs";
 
 import styles from "./Trainers.module.scss";
 import Button from "@/components/ui/Button/Button";
@@ -51,6 +52,7 @@ const TrainersPage = () => {
 
   return (
     <div className={styles.container}>
+      <Breadcrumbs items={[{ label: "Тренери" }]} />
       <div className={styles.header}>
         <h1 className={styles.title}>Управління тренерами</h1>
         <Button variant="primary" onClick={() => setShowForm(!showForm)}>

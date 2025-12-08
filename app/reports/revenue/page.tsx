@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Breadcrumbs from "@/components/ui/Breadcrumbs/Breadcrumbs";
 import styles from "../Reports.module.scss";
 
 interface RevenueData {
@@ -44,6 +45,12 @@ const RevenueReportPage = () => {
 
   return (
     <div className={styles.container}>
+      <Breadcrumbs 
+        items={[
+          { label: "Звіти", href: "/reports" },
+          { label: "Доходи клубу" }
+        ]} 
+      />
       <h1 className={styles.title}>Звіт: Доходи клубу</h1>
 
       <div className={styles.filters}>
